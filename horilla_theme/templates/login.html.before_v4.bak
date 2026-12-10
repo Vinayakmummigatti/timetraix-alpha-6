@@ -1,0 +1,246 @@
+﻿{% load static i18n %}
+{% load horillafilters %}
+{% get_def_theme as theme_obj %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#0f172a">
+        <link href="{% static 'horilla_theme/assets/css/tailwind.css' %}" rel="stylesheet">
+        <title>Alpha HRMS | Sign in</title>
+        <link rel="apple-touch-icon" sizes="180x180" href="{% if white_label_company.icon %}{{white_label_company.icon.url}}{% else %}{% static 'favicons/timetraix-icon.png' %}{% endif %}">
+        <link rel="icon" type="image/svg+xml" href="{% if white_label_company.icon %}{{white_label_company.icon.url}}{% else %}{% static 'favicons/timetraix-icon.svg' %}{% endif %}">
+        <link rel="stylesheet" href="{% static 'horilla_theme/assets/css/global.css' %}">
+        <link rel="stylesheet" href="{% static 'horilla_theme/assets/css/v1_styles.css' %}">
+        <link rel="stylesheet" href="{% static 'css/timetraix.css' %}?v=6">
+        <script src="{% static 'horilla_theme/assets/js/tailwindcdn.js' %}"></script>
+        <script>
+            window.tailwind.config = {
+                theme: {
+                    colors: {
+                        white: '#FFFFFF',
+                        primary: {
+                            50: '{{ theme_obj.primary_50|default:"#eff6ff" }}',
+                            100: '{{ theme_obj.primary_100|default:"#dbeafe" }}',
+                            200: '{{ theme_obj.primary_200|default:"#bfdbfe" }}',
+                            300: '{{ theme_obj.primary_300|default:"#93c5fd" }}',
+                            400: '{{ theme_obj.primary_400|default:"#60a5fa" }}',
+                            500: '{{ theme_obj.primary_500|default:"#3b82f6" }}',
+                            600: '{{ theme_obj.primary_600|default:"#2563eb" }}',
+                            700: '{{ theme_obj.primary_700|default:"#1d4ed8" }}',
+                            800: '{{ theme_obj.primary_800|default:"#1e40af" }}',
+                            900: '{{ theme_obj.primary_900|default:"#172554" }}',
+                        },
+                        color: { 600: '#334155' },
+                    },
+                },
+            };
+        </script>
+        <script src="{% static 'jquery/jquery.min.js' %}"></script>
+        <link rel="stylesheet" href="{% static 'css/timetraix-cursor.css' %}">
+</head>
+    <body class="font-[Inter,_sans-serif]">
+        <div class="oh-alert-container tx-auth-messages" role="status" aria-live="polite">
+            {% for message in messages %}
+                <div class="oh-alert oh-alert--animated {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+
+        <main class="tx-auth">
+            <div class="tx-auth-shell">
+                <section class="tx-auth-panel" aria-labelledby="tx-auth-title">
+                    <a class="tx-auth-brand" href="/" aria-label="{% trans 'Alpha home' %}">
+                        <img
+                            src="{% static 'images/ui/viprove-logo-720.png' %}"
+                            alt="VIPROVE Infotech"
+                            class="tx-auth-logo"
+                        >
+                    </a>
+                    <div class="tx-auth-intro">
+                        <span class="tx-auth-kicker">{% trans "Your people, in sync" %}</span>
+                        <h1 id="tx-auth-title">{% trans "Welcome to Alpha" %}</h1>
+                        <p>{% trans "Sign in to your workspace and bring your team's day into focus." %}</p>
+                    </div>
+
+                    <form method="post" class="tx-auth-form">
+                        {% csrf_token %}
+                        <div class="tx-auth-field">
+                            <label for="username">{% trans "Email or username" %}</label>
+                            <div class="tx-auth-input-wrap">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                                    <path d="M4 6.75h16v10.5H4z" />
+                                    <path d="m4.5 7.5 7.5 5.75 7.5-5.75" />
+                                </svg>
+                                <input
+                                    type="text"
+                                    id="username"
+                                    name="username"
+                                    placeholder="{% trans 'name@company.com or username' %}"
+                                    autocomplete="username"
+                                    autocapitalize="none"
+                                    spellcheck="false"
+                                    required
+                                >
+                            </div>
+                        </div>
+                        <div class="tx-auth-field">
+                            <label for="password">{% trans "Password" %}</label>
+                            <div class="tx-auth-input-wrap tx-auth-password-wrap oh-password-input-container">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                                    <rect x="5" y="10" width="14" height="10" rx="2" />
+                                    <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2" />
+                                </svg>
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    placeholder="{% trans 'Enter your password' %}"
+                                    autocomplete="current-password"
+                                    required
+                                    class="oh-input--password"
+                                >
+                                <button
+                                    type="button"
+                                    class="tx-password-toggle oh-password-input--toggle"
+                                    aria-label="{% trans 'Show password' %}"
+                                    aria-pressed="false"
+                                >
+                                    <svg class="oh-password-input__show-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                                        <path d="M2.5 12s3.25-6 9.5-6 9.5 6 9.5 6-3.25 6-9.5 6-9.5-6-9.5-6Z" />
+                                        <circle cx="12" cy="12" r="2.5" />
+                                    </svg>
+                                    <svg class="oh-password-input__hide-icon hidden" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                                        <path d="m3 3 18 18M10.6 6.2A10.7 10.7 0 0 1 12 6c6.25 0 9.5 6 9.5 6a17 17 0 0 1-3.1 3.8M6.2 6.7C3.8 8.3 2.5 12 2.5 12s3.25 6 9.5 6c1.2 0 2.3-.2 3.3-.6" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        {% if not initialize_database %}
+                            <div class="tx-auth-options">
+                                <label class="tx-remember">
+                                    <input type="hidden" name="remember_me" value="0">
+                                    <input type="checkbox" name="remember_me" value="1">
+                                    <span>{% trans "Remember me" %}</span>
+                                </label>
+                                <a href="{% url 'forgot-password' %}">{% trans "Forgot password?" %}</a>
+                            </div>
+                        {% endif %}
+
+                        <button type="submit" class="tx-auth-submit">
+                            <span>{% trans "Sign in" %}</span>
+                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12h14m-6-6 6 6-6 6" />
+                            </svg>
+                        </button>
+                    </form>
+
+                    {% if initialize_database %}
+                        <div class="tx-auth-setup-actions">
+                            <a href="{% url 'initialize-database' %}" class="tx-auth-setup-link">
+                                {% trans "Initialize Database" %}
+                            </a>
+                            <button
+                                type="button"
+                                class="tx-auth-setup-link tx-auth-setup-link--muted"
+                                onclick="$('#dataLoadAuthentication').toggleClass('oh-modal--show')"
+                            >
+                                {% trans "Load Demo Data" %}
+                            </button>
+                        </div>
+                        <p class="tx-auth-version">Alpha Alpha 1</p>
+                    {% endif %}
+                    <p class="tx-auth-footnote">{% trans "Secure access for your people operations" %}</p>
+                </section>
+
+                <aside class="tx-auth-visual" aria-label="VIPROVE Infotech">
+    <div class="tx-brand-top">
+        <div class="tx-viprove-wordmark">VIPROVE</div>
+        <span class="tx-brand-rule"></span>
+    </div>
+
+    <div class="tx-brand-content">
+        <div class="tx-brand-message">
+            <h2>{% trans "Your people, perfectly in sync." %}</h2>
+            <p>{% trans "Timetraix, leave, payroll and performance, together in one calm workspace for your HR team." %}</p>
+        </div>
+
+        <div class="tx-attendance-chip">
+            <span class="tx-attendance-dot"></span>
+            <span class="tx-attendance-copy">
+                <strong>{% trans "Timetraix at a glance" %}</strong>
+                <small>{% trans "Your workforce, in one view" %}</small>
+            </span>
+            <span class="tx-attendance-indicator"></span>
+        </div>
+
+        <div class="tx-brand-modules">
+            <div class="tx-brand-module">
+                <strong>{% trans "Timetraix" %}</strong>
+                <span>{% trans "Shifts and live check-ins" %}</span>
+            </div>
+            <div class="tx-brand-module">
+                <strong>{% trans "Leave" %}</strong>
+                <span>{% trans "Requests and approvals" %}</span>
+            </div>
+            <div class="tx-brand-module">
+                <strong>{% trans "Payroll" %}</strong>
+                <span>{% trans "Payslips, on time" %}</span>
+            </div>
+        </div>
+    </div>
+</aside>
+            </div>
+        </main>
+
+        {% if initialize_database %}
+            <div class="oh-modal" id="dataLoadAuthentication" role="dialog" aria-labelledby="dataLoadAuthenticationLabel">
+                <div class="oh-modal__dialog">
+                    {% include "demo_database/auth_load_data.html" %}
+                </div>
+            </div>
+        {% endif %}
+
+        <script>
+            (function () {
+                document.querySelectorAll('.oh-password-input--toggle').forEach(function (toggle) {
+                    toggle.addEventListener('click', function () {
+                        var container = toggle.closest('.oh-password-input-container');
+                        var input = container && container.querySelector('.oh-input--password');
+                        var showIcon = container && container.querySelector('.oh-password-input__show-icon');
+                        var hideIcon = container && container.querySelector('.oh-password-input__hide-icon');
+                        if (!input || !showIcon || !hideIcon) return;
+
+                        var isVisible = input.type === 'password';
+                        input.type = isVisible ? 'text' : 'password';
+                        showIcon.classList.toggle('hidden', isVisible);
+                        hideIcon.classList.toggle('hidden', !isVisible);
+                        toggle.setAttribute('aria-pressed', String(isVisible));
+                        toggle.setAttribute('aria-label', isVisible ? '{% trans "Hide password" %}' : '{% trans "Show password" %}');
+                    });
+                });
+
+                var scene = document.querySelector('.tx-auth-visual');
+                var motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+                if (scene && !motionPreference.matches && window.matchMedia('(pointer: fine)').matches) {
+                    scene.addEventListener('pointermove', function (event) {
+                        var bounds = scene.getBoundingClientRect();
+                        scene.style.setProperty('--pointer-x', ((event.clientX - bounds.left) / bounds.width - 0.5).toFixed(3));
+                        scene.style.setProperty('--pointer-y', ((event.clientY - bounds.top) / bounds.height - 0.5).toFixed(3));
+                    });
+                    scene.addEventListener('pointerleave', function () {
+                        scene.style.setProperty('--pointer-x', '0');
+                        scene.style.setProperty('--pointer-y', '0');
+                    });
+                }
+            })();
+        </script>
+    </body>
+</html>
+
+
+
+
